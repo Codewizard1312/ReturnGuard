@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {evaluate,review,scenarios,stages} from '../services/api/engine.mjs';import {api} from '../services/api/handler.mjs';
+for(const [name,input,expected] of scenarios)test(name,()=>{const r=evaluate(input);assert.equal(r.status,expected);assert.equal(r.trace.length,stages.length);assert.notEqual(r.status,'Human-rejected')});
+test('reject requires human justification and reviewable state',()=>{assert.throws(()=>review(evaluate({}),'reject','valid note')); assert.throws(()=>review(evaluate({days:40}),'reject',''));assert.equal(review(evaluate({days:40}),'reject','Policy window expired').status,'Human-rejected')});
+test('API contract',async()=>{const r=await api(new Request('https://example.com/api/v1/returns/evaluate',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}));assert.equal(r.status,200);assert.equal((await r.json()).status,'Auto-approved')});

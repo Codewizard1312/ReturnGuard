@@ -1,0 +1,87 @@
+{
+  "version": "rg-logistic-synthetic-1",
+  "dataset": "Synthetic, generated with seed 42; not externally validated",
+  "rows": 8000,
+  "train": 6000,
+  "test": 2000,
+  "positive_rate": 0.29,
+  "features": [
+    "return_ratio",
+    "recent_returns",
+    "refund_ratio",
+    "duplicate_evidence",
+    "contradiction",
+    "amount_scaled"
+  ],
+  "mean": [
+    0.20958216456109272,
+    1.5166666666666666,
+    0.49808971684095,
+    0.09066666666666667,
+    0.13166666666666665,
+    0.5005965272979442
+  ],
+  "scale": [
+    0.15113397238475382,
+    1.2338512426094352,
+    0.2898191071158091,
+    0.2871345019711349,
+    0.3381280165197189,
+    0.2860478907313309
+  ],
+  "coefficients": [
+    0.4598714842835958,
+    0.4935582918539715,
+    0.41483675275163445,
+    1.028925522265809,
+    0.49006632858370885,
+    0.19280665540209171
+  ],
+  "intercept": -1.0247039768919297,
+  "metrics": {
+    "Logistic regression": {
+      "precision": 0.7372881355932204,
+      "recall": 0.48333333333333334,
+      "f1": 0.5838926174496645,
+      "roc_auc": 0.8089776763064435,
+      "pr_auc": 0.6900315170396154,
+      "brier": 0.13775543786456165,
+      "confusion": [
+        [
+          1367,
+          93
+        ],
+        [
+          279,
+          261
+        ]
+      ],
+      "inference_ms_per_row": 0.00022330650000412788
+    },
+    "Random forest": {
+      "precision": 0.7631578947368421,
+      "recall": 0.42962962962962964,
+      "f1": 0.5497630331753555,
+      "roc_auc": 0.8047431506849315,
+      "pr_auc": 0.6743306653438754,
+      "brier": 0.14085106455551424,
+      "confusion": [
+        [
+          1388,
+          72
+        ],
+        [
+          308,
+          232
+        ]
+      ],
+      "inference_ms_per_row": 0.0692680585000005
+    }
+  },
+  "anomaly_benchmark": {
+    "algorithm": "Isolation Forest",
+    "flagged_fraction": 0.311,
+    "deployed": false
+  },
+  "deployment_choice": "Logistic regression: portable and interpretable; threshold illustrative."
+}
